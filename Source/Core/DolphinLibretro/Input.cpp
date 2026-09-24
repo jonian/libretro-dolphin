@@ -50,7 +50,7 @@ namespace Input
 {
 static retro_input_poll_t poll_cb;
 static retro_input_state_t input_cb;
-struct retro_rumble_interface rumble;
+static struct retro_rumble_interface rumble;
 static const std::string source = "Libretro";
 static unsigned input_types[8];
 

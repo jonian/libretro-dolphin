@@ -8,14 +8,14 @@
 #include "DolphinLibretro/Options.h"
 #include "DolphinLibretro/Audio.h"
 
-SoundStream* g_sound_stream;
+static SoundStream* g_sound_stream;
 
 namespace Libretro
 {
 namespace Audio
 {
 retro_audio_sample_batch_t batch_cb;
-unsigned int num_samples;
+static unsigned int num_samples;
 
 unsigned int GetSampleRate()
 {
