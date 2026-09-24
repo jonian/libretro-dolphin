@@ -559,8 +559,6 @@ void retro_set_controller_port_device(unsigned port, unsigned device)
   std::string devLightgun = Libretro::Input::GetQualifiedName(port, RETRO_DEVICE_LIGHTGUN);
 #endif
 
-  auto& si = Core::System::GetInstance().GetSerialInterface();
-
   if (device == RETRO_DEVICE_NONE)
   {
     if (system.IsWii() && port < 4)
@@ -569,12 +567,10 @@ void retro_set_controller_port_device(unsigned port, unsigned device)
     if (!system.IsWii() || !Libretro::Options::altGCPorts)
     {
       Config::SetBaseOrCurrent(Config::GetInfoForSIDevice(port), SerialInterface::SIDEVICE_NONE);
-      si.ChangeDevice(Config::Get(Config::GetInfoForSIDevice(port)), port);
     }
     else if (port > 3)
     {
       Config::SetBaseOrCurrent(Config::GetInfoForSIDevice(port - 4), SerialInterface::SIDEVICE_NONE);
-      si.ChangeDevice(Config::Get(Config::GetInfoForSIDevice(port - 4)), port - 4);
     }
   }
   else if (!system.IsWii() || device == RETRO_DEVICE_GC_ON_WII || port > 3)
@@ -583,7 +579,6 @@ void retro_set_controller_port_device(unsigned port, unsigned device)
       WiimoteCommon::SetSource(port, WiimoteSource::None);
 
     Config::SetBaseOrCurrent(Config::GetInfoForSIDevice(port > 3 ? port - 4 : port), SerialInterface::SIDEVICE_GC_CONTROLLER);
-    si.ChangeDevice(Config::Get(Config::GetInfoForSIDevice(port > 3 ? port - 4 : port)), port > 3 ? port - 4 : port);
 
     GCPad* gcPad = (GCPad*)Pad::GetConfig()->GetController(port > 3 ? port - 4 : port);
     // load an empty inifile section, clears everything
@@ -640,7 +635,6 @@ void retro_set_controller_port_device(unsigned port, unsigned device)
     if (!Libretro::Options::altGCPorts) // Disconnect GC controller to avoid conflict with Wii device
     {
       Config::SetBaseOrCurrent(Config::GetInfoForSIDevice(port), SerialInterface::SIDEVICE_NONE);
-      si.ChangeDevice(Config::Get(Config::GetInfoForSIDevice(port)), port);
     }
 
     WiimoteEmu::Wiimote* wm = (WiimoteEmu::Wiimote*)Wiimote::GetConfig()->GetController(port);
