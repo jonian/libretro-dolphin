@@ -9,6 +9,7 @@
 #include "Core/Config/GraphicsSettings.h"
 #include "Core/Config/MainSettings.h"
 #include "Core/Config/SYSCONFSettings.h"
+#include "Core/Config/UISettings.h"
 #include "Core/ConfigManager.h"
 #include "Core/Core.h"
 #include "Core/System.h"
@@ -77,7 +78,8 @@ bool retro_load_game(const struct retro_game_info* game)
   UICommon::CreateDirectories();
   UICommon::Init();
   Libretro::Log::Init();
-  Discord::SetDiscordPresenceEnabled(false);
+  Config::SetBase(Config::MAIN_USE_DISCORD_PRESENCE, false);
+  Discord::SetDiscordPresence();
   Common::SetEnableAlert(false);
   Common::SetAbortOnPanicAlert(false);
 
