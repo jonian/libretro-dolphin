@@ -68,18 +68,18 @@ void LogListener::Log(Common::Log::LogLevel level, const char* text)
   switch (level)
   {
   case Common::Log::LogLevel::LDEBUG:
-    m_log(RETRO_LOG_DEBUG, text);
+    m_log(RETRO_LOG_DEBUG, "%s", text);
     break;
   case Common::Log::LogLevel::LWARNING:
-    m_log(RETRO_LOG_WARN, text);
+    m_log(RETRO_LOG_WARN, "%s", text);
     break;
   case Common::Log::LogLevel::LERROR:
-    m_log(RETRO_LOG_ERROR, text);
+    m_log(RETRO_LOG_ERROR, "%s", text);
     break;
   case Common::Log::LogLevel::LNOTICE:
   case Common::Log::LogLevel::LINFO:
   default:
-    m_log(RETRO_LOG_INFO, text);
+    m_log(RETRO_LOG_INFO, "%s", text);
     break;
   }
 }

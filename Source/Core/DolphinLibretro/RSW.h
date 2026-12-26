@@ -90,5 +90,5 @@ private:
   unsigned backbuffer_height;
 
   std::vector<u32> pixel_buffer;
-  unsigned pixel_buffer_size;
+  unsigned pixel_buffer_size = 0;
 };

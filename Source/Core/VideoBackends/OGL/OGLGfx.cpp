@@ -728,7 +728,8 @@ void OGLGfx::RestoreFramebufferBinding()
 #ifdef __LIBRETRO__
 void OGLGfx::SetSystemFrameBuffer(GLuint fbo)
 {
-  m_system_framebuffer->SetFBO(fbo);
+  if (m_system_framebuffer)
+    m_system_framebuffer->SetFBO(fbo);
 }
 #endif
 

@@ -51,7 +51,6 @@ void Init()
 void Shutdown()
 {
   g_sound_stream = nullptr;
-  delete g_sound_stream;
 
   num_samples = 0;
 }
